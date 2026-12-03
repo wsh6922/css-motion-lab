@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Animations</title>
+    <style>
+      * {
+        outline: 1px solid pink;
+      }
+
+      html {
+        background-color: #e0e0e0;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      .container {
+        background-color: #fff;
+        width: 100%;
+        aspect-ratio: 1;
+        max-width: 320px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        overflow: hidden;
+      }
+
+      .wrapper {
+        inset: 0;
+        position: absolute;
+        display: grid;
+        grid-auto-flow: column;
+        column-gap: 24px;
+        place-content: center;
+        transform: scale(1.3);
+      }
+
+      .box {
+        --size: 80px;
+        position: relative;
+        width: var(--size);
+        height: var(--size);
+        background-color: #f1f1f1;
+        border-radius: 16px;
+      }
+
+      .download {
+        position: absolute;
+        width: 45px;
+        height: 42px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .download__arrow {
+        position: absolute;
+        width: 6px;
+        height: 28px;
+        background-color: #888;
+        border-radius: 16px;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: download-arrow 1s ease-in-out 0s both;
+
+        &::before,
+        &::after {
+          content: "";
+          display: block;
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          height: 16px;
+          background-color: #888;
+          border-radius: 16px;
+          transform-origin: bottom;
+        }
+
+        &::before {
+          transform: rotate(-45deg) translateX(30%);
+        }
+        &::after {
+          transform: rotate(45deg) translateX(-30%);
+        }
+      }
+
+      @keyframes download-arrow {
+        from,
+        to {
+          transform: translateX(-50%) translateY(0%);
+        }
+
+        50% {
+          transform: translateX(-50%) translateY(50%);
+        }
+      }
+
+      .download__bottom {
+        position: absolute;
+        bottom: 0;
+        background-color: #888;
+        border-radius: 16px;
+        width: 100%;
+        height: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: download-bottom 1s ease-in-out 0s both;
+
+        &::before,
+        &::after {
+          content: "";
+          display: block;
+          position: absolute;
+          width: 6px;
+          height: 15px;
+          background-color: #888;
+          border-radius: 16px;
+          bottom: 0;
+        }
+
+        &::before {
+          left: 0;
+        }
+        &::after {
+          right: 0;
+        }
+      }
+
+      @keyframes download-bottom {
+        from,
+        to {
+          width: 100%;
+        }
+
+        50% {
+          width: 130%;
+        }
+      }
+
+      .chart {
+        position: absolute;
+        width: 45px;
+        height: 42px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .chart__line {
+        position: absolute;
+        width: 20%;
+        background-color: #888;
+        border-radius: 8px;
+        bottom: 0;
+
+        &:nth-child(1) {
+          left: 0;
+          height: 40%;
+          animation:
+            chart-up 0.4s ease-in-out 0.2s both,
+            chart-down 0.4s ease-in-out 1.4s forwards;
+        }
+
+        &:nth-child(2) {
+          left: 50%;
+          height: 70%;
+          transform: translateX(-50%);
+        }
+
+        &:nth-child(3) {
+          right: 0;
+          height: 100%;
+          animation:
+            chart-down 0.4s ease-in-out 0.2s both,
+            chart-up 0.4s ease-in-out 0.8s forwards;
+        }
+      }
+
+      @keyframes chart-up {
+        from {
+          height: 40%;
+        }
+
+        60% {
+          height: 110%;
+        }
+
+        to {
+          height: 100%;
+        }
+      }
+
+      @keyframes chart-down {
+        from {
+          height: 100%;
+        }
+
+        60% {
+          height: 30%;
+        }
+
+        to {
+          height: 40%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="wrapper">
+        <div class="box">
+          <div class="download">
+            <div class="download__arrow"></div>
+            <div class="download__bottom"></div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="chart">
+            <div class="chart__line"></div>
+            <div class="chart__line"></div>
+            <div class="chart__line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
